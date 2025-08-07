@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Türkçe-İngilizce Çeviri Pratiği</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            text-align: center;
+        }
+
+        .header {
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .sentence-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            border-left: 5px solid #667eea;
+        }
+
+        .turkish-sentence {
+            font-size: 1.3rem;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+
+        .difficulty {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .difficulty.kolay {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .difficulty.orta {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .difficulty.zor {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .input-group {
+            margin: 20px 0;
+        }
+
+        .translation-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 12px;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .translation-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-secondary {
+            background: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .answer-section {
+            background: #e3f2fd;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border-left: 4px solid #2196f3;
+            display: none;
+        }
+
+        .answer-title {
+            font-weight: 600;
+            color: #1976d2;
+            margin-bottom: 10px;
+        }
+
+        .correct-answer {
+            font-size: 1.1rem;
+            color: #333;
+            line-height: 1.5;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 12px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+                margin: 20px;
+            }
+
+            .title {
+                font-size: 2rem;
+            }
+
+            .button-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1 class="title">Çeviri Pratiği</h1>
+            <p class="subtitle">Türkçe cümleleri İngilizceye çevirin ve kendinizi geliştirin!</p>
+        </div>
+
+        <div class="sentence-card">
+            <div class="difficulty kolay" id="difficulty">Kolay</div>
+            <div class="turkish-sentence" id="turkishSentence">
+                Bugün hava çok güzel.
+            </div>
+        </div>
+
+        <div class="input-group">
+            <textarea 
+                class="translation-input" 
+                id="translationInput" 
+                placeholder="İngilizce çevirinizi buraya yazın..."
+            ></textarea>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="checkAnswer()">Cevabımı Kontrol Et</button>
+            <button class="btn btn-secondary" onclick="showAnswer()">Cevabı Göster</button>
+            <button class="btn btn-success" onclick="nextSentence()">Sonraki Cümle</button>
+        </div>
+
+        <div class="answer-section" id="answerSection">
+            <div class="answer-title">Doğru Cevap:</div>
+            <div class="correct-answer" id="correctAnswer"></div>
+        </div>
+
+        <div class="stats">
+            <div class="stat-item">
+                <div class="stat-number" id="totalQuestions">1</div>
+                <div class="stat-label">Toplam Soru</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="correctAnswers">0</div>
+                <div class="stat-label">Doğru Cevap</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" id="accuracy">0%</div>
+                <div class="stat-label">Başarı Oranı</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sentences = [
+            {
+                turkish: "Bugün hava çok güzel.",
+                english: "The weather is very nice today.",
+                difficulty: "kolay"
+            },
+            {
+                turkish: "Kitap okumayı çok seviyorum.",
+                english: "I love reading books.",
+                difficulty: "kolay"
+            },
+            {
+                turkish: "Yarın arkadaşlarımla sinemaya gideceğim.",
+                english: "I will go to the cinema with my friends tomorrow.",
+                difficulty: "orta"
+            },
+            {
+                turkish: "Bu problemi çözmek gerçekten zor.",
+                english: "Solving this problem is really difficult.",
+                difficulty: "orta"
+            },
+            {
+                turkish: "Çocukken her yaz büyükanneme giderdim.",
+                english: "When I was a child, I used to go to my grandmother's every summer.",
+                difficulty: "zor"
+            },
+            {
+                turkish: "Eğer daha erken kalksaydım, otobüsü kaçırmazdım.",
+                english: "If I had woken up earlier, I wouldn't have missed the bus.",
+                difficulty: "zor"
+            },
+            {
+                turkish: "Kahve içmeyi çaya tercih ederim.",
+                english: "I prefer drinking coffee to tea.",
+                difficulty: "orta"
+            },
+            {
+                turkish: "Müzik dinlemek beni rahatlatıyor.",
+                english: "Listening to music relaxes me.",
+                difficulty: "kolay"
+            },
+            {
+                turkish: "Bu konuşmayı bitirdiğimizde, ne yapacağımızı belirleyelim.",
+                english: "When we finish this conversation, let's decide what we will do.",
+                difficulty: "zor"
+            },
+            {
+                turkish: "Yemek yapmayı öğrenmek istiyorum.",
+                english: "I want to learn how to cook.",
+                difficulty: "kolay"
+            },
+            {
+                turkish: "Doktor randevumu ertelemek zorunda kaldım.",
+                english: "I had to postpone my doctor's appointment.",
+                difficulty: "orta"
+            },
+            {
+                turkish: "Spor yapmak sağlık için çok önemlidir.",
+                english: "Exercising is very important for health.",
+                difficulty: "kolay"
+            },
+            {
+                turkish: "Gelecek hafta yeni bir işe başlayacağım.",
+                english: "I will start a new job next week.",
+                difficulty: "orta"
+            },
+            {
+                turkish: "Bu filmi daha önce izlemiş olsaydım, tekrar izlemezdim.",
+                english: "If I had watched this movie before, I wouldn't watch it again.",
+                difficulty: "zor"
+            },
+            {
+                turkish: "Türkçe öğrenmek İngilizce öğrenmekten daha kolay.",
+                english: "Learning Turkish is easier than learning English.",
+                difficulty: "orta"
+            },
+            {
+                turkish: "Evde kalmayı dışarı çıkmaya tercih ediyorum.",
+                english: "I prefer staying at home to going out.",
+                difficulty: "orta"
+            },
+            {
+                turkish: "Bu kitabı bitirdiğimde, yeni bir tane almaya gideceğim.",
+                english: "When I finish this book, I will go to buy a new one.",
+                difficulty: "zor"
+            },
+            {
+                turkish: "Pazartesi günleri işe gitmek istemiyorum.",
+                english: "I don't want to go to work on Mondays.",
+                difficulty: "kolay"
+            },
+            {
+                turkish: "Yağmur yağmasaydı, piknik yapmış olurduk.",
+                english: "If it hadn't rained, we would have had a picnic.",
+                difficulty: "zor"
+            },
+            {
+                turkish: "Telefonu çaldığında banyo yapıyordum.",
+                english: "I was taking a shower when the phone rang.",
+                difficulty: "orta"
+            }
+        ];
+
+        let currentSentenceIndex = 0;
+        let totalQuestions = 0;
+        let correctAnswers = 0;
+        let hasAnswered = false;
+
+        function getRandomSentence() {
+            const randomIndex = Math.floor(Math.random() * sentences.length);
+            return sentences[randomIndex];
+        }
+
+        function displaySentence() {
+            const sentence = getRandomSentence();
+            currentSentenceIndex = sentences.indexOf(sentence);
+            
+            document.getElementById('turkishSentence').textContent = sentence.turkish;
+            document.getElementById('difficulty').textContent = 
+                sentence.difficulty === 'kolay' ? 'Kolay' :
+                sentence.difficulty === 'orta' ? 'Orta' : 'Zor';
+            
+            document.getElementById('difficulty').className = `difficulty ${sentence.difficulty}`;
+            document.getElementById('translationInput').value = '';
+            document.getElementById('answerSection').style.display = 'none';
+            hasAnswered = false;
+        }
+
+        function normalizeText(text) {
+            return text.toLowerCase()
+                .replace(/[.,!?;:]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim();
+        }
+
+        function calculateSimilarity(str1, str2) {
+            const words1 = normalizeText(str1).split(' ');
+            const words2 = normalizeText(str2).split(' ');
+            
+            let matches = 0;
+            words1.forEach(word => {
+                if (words2.includes(word)) {
+                    matches++;
+                }
+            });
+            
+            return matches / Math.max(words1.length, words2.length);
+        }
+
+        function checkAnswer() {
+            const userAnswer = document.getElementById('translationInput').value.trim();
+            if (!userAnswer) {
+                alert('Lütfen önce bir çeviri yazın!');
+                return;
+            }
+
+            const correctAnswer = sentences[currentSentenceIndex].english;
+            const similarity = calculateSimilarity(userAnswer, correctAnswer);
+            
+            showAnswerSection(correctAnswer);
+            
+            if (!hasAnswered) {
+                totalQuestions++;
+                if (similarity > 0.7) {
+                    correctAnswers++;
+                    alert('Tebrikler! Çok iyi bir çeviri!');
+                } else if (similarity > 0.5) {
+                    alert('İyi çeviri! Bazı kelimeler farklı olabilir.');
+                } else {
+                    alert('Çeviri doğru değil, doğru cevabı inceleyin.');
+                }
+                hasAnswered = true;
+                updateStats();
+            }
+        }
+
+        function showAnswer() {
+            const correctAnswer = sentences[currentSentenceIndex].english;
+            showAnswerSection(correctAnswer);
+        }
+
+        function showAnswerSection(answer) {
+            document.getElementById('correctAnswer').textContent = answer;
+            document.getElementById('answerSection').style.display = 'block';
+        }
+
+        function nextSentence() {
+            displaySentence();
+        }
+
+        function updateStats() {
+            document.getElementById('totalQuestions').textContent = totalQuestions;
+            document.getElementById('correctAnswers').textContent = correctAnswers;
+            const accuracy = totalQuestions > 0 ? Math.round((correctAnswers / totalQuestions) * 100) : 0;
+            document.getElementById('accuracy').textContent = accuracy + '%';
+        }
+
+        // Enter tuşu ile cevap kontrolü
+        document.getElementById('translationInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                checkAnswer();
+            }
+        });
+
+        // Sayfa yüklendiğinde ilk cümleyi göster
+        displaySentence();
+    </script>
+</body>
+</html> 
